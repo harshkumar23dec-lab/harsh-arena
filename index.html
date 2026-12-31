@@ -587,6 +587,60 @@ footer {
   }
 }
 
+.real-avatar {
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid #c77aff;
+  box-shadow: 0 0 18px #a73be9;
+  margin-right: 18px;
+}
+
+.character-showcase {
+  max-width: 420px;
+  margin: 45px auto;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(145deg, #241032, #10091c);
+  border: 1px solid #9d4bd1;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #8425bb55;
+  overflow: hidden;
+}
+
+.character-showcase img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px #a94aff);
+  transition: transform .4s ease;
+}
+
+.character-showcase img:hover {
+  transform: scale(1.04);
+}
+
+.character-showcase p {
+  color: #d9a4ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+@media(max-width:600px) {
+  .real-avatar {
+    width: 75px;
+    height: 75px;
+    margin-right: 12px;
+  }
+
+  .character-showcase {
+    width: 90%;
+    box-sizing: border-box;
+  }
+}
+
   
 </style>
 </head>
@@ -642,7 +696,11 @@ footer {
 
     <div class="holo-middle">
       <div class="holo-logo">H</div>
-
+<img
+  src="harsh_arena_avatar.jpg"
+  class="real-avatar"
+  alt="HARSH gamer avatar"
+>
       <div class="player-info">
         <small>PLAYER IDENTITY</small>
         <h3>HARSH</h3>
@@ -683,6 +741,13 @@ footer {
     </div>
 
     <div class="card-number">H • A • ELITE • 2026</div>
+  </div>
+  <div class="character-showcase">
+  <img
+    src="harsh_arena_character.jpg"
+    alt="HARSH full-body gaming character"
+  >
+  <p>ELITE CHARACTER • HARSH ARENA</p>
   </div>
 </section>
 
