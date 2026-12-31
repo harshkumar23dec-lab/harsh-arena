@@ -177,6 +177,155 @@ footer {
   font-size: 12px;
 }
 
+ 
+.holo-card {
+  position: relative;
+  width: min(100%, 520px);
+  min-height: 290px;
+  margin: auto;
+  padding: 25px;
+  overflow: hidden;
+  text-align: left;
+  border-radius: 22px;
+  border: 1px solid #b45aff;
+  background:
+    linear-gradient(135deg,
+      #29103e 0%,
+      #100a1d 45%,
+      #35104d 100%);
+  box-shadow:
+    0 15px 45px #8c2bba33,
+    0 0 25px #9d3be955,
+    inset 0 0 30px #a63cff22;
+  transform-style: preserve-3d;
+  transition: transform .2s ease;
+}
+
+.holo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      #e7b5ff22 45%,
+      transparent 70%
+    );
+  transform: translateX(-100%);
+  animation: holoLight 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoLight {
+  0%, 35% { transform: translateX(-100%); }
+  75%, 100% { transform: translateX(100%); }
+}
+
+.holo-top,
+.holo-middle,
+.holo-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.holo-top {
+  color: #e0b5ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.status {
+  font-size: 9px;
+  color: #c5b5d3;
+}
+
+.status i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #b86aff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #c77aff;
+}
+
+.holo-middle {
+  justify-content: flex-start;
+  gap: 22px;
+  margin: 38px 0;
+}
+
+.holo-logo {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #c77aff;
+  border-radius: 18px;
+  color: white;
+  font-size: 45px;
+  font-weight: bold;
+  background: #8c39ba33;
+  box-shadow: 0 0 20px #b65aff88;
+}
+
+.player-info small,
+.holo-bottom small {
+  color: #bda3d0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.player-info h3 {
+  color: white;
+  font-size: 28px;
+  margin: 6px 0;
+  letter-spacing: 3px;
+}
+
+.player-info p {
+  color: #c78dff;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.holo-bottom {
+  padding-top: 15px;
+  border-top: 1px solid #a55bd766;
+}
+
+.holo-bottom div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.holo-bottom strong {
+  font-size: 11px;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.card-symbol {
+  font-size: 30px;
+  color: #d8a0ff;
+  text-shadow: 0 0 15px #bb65ff;
+}
+
+.card-number {
+  position: relative;
+  z-index: 1;
+  margin-top: 17px;
+  color: #9b7cab;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+  
 @media(max-width:600px) {
   header {
     flex-direction: column;
@@ -232,13 +381,43 @@ footer {
   </div>
 </section>
 
+
 <section id="profile">
-  <h2>👤 GAMER PROFILE</h2>
-  <div class="card">
-    <h3>PLAYER IDENTITY</h3>
-    <p>Premium holographic profile coming in V2.2.</p>
+  <h2>👤 GAMER IDENTITY</h2>
+
+  <div class="holo-card" id="holoCard">
+    <div class="holo-top">
+      <span>HΛRSH ARENA</span>
+      <span class="status">
+        <i></i> PLAYER ONLINE
+      </span>
+    </div>
+
+    <div class="holo-middle">
+      <div class="holo-logo">H</div>
+      <div class="player-info">
+        <small>GAMER IDENTITY</small>
+        <h3>HARSH</h3>
+        <p>PRO GAMER • ARENA MEMBER</p>
+      </div>
+    </div>
+
+    <div class="holo-bottom">
+      <div>
+        <small>PLAYER STATUS</small>
+        <strong>ACTIVE</strong>
+      </div>
+      <div>
+        <small>GAMING WORLD</small>
+        <strong>FREE FIRE</strong>
+      </div>
+      <div class="card-symbol">✦</div>
+    </div>
+
+    <div class="card-number">H • A • 2026</div>
   </div>
 </section>
+
 
 <section id="achievements">
   <h2>🏆 ACHIEVEMENTS</h2>
@@ -267,6 +446,33 @@ footer {
 <footer>
   © 2026 HARSH ARENA | ALL RIGHTS RESERVED
 </footer>
+
+<script>
+const card = document.getElementById("holoCard");
+
+if (card) {
+  card.addEventListener("pointermove", (e) => {
+    const rect = card.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const rotateY = (x - 0.5) * 16;
+    const rotateX = (0.5 - y) * 16;
+
+    card.style.transform =
+      `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+    card.style.setProperty("--shine-x", `${x * 100}%`);
+    card.style.setProperty("--shine-y", `${y * 100}%`);
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.transform =
+      "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+  });
+}
+</script>
 
 </body>
 </html>
