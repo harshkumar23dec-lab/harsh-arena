@@ -13,119 +13,185 @@
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   background: #080510;
   color: white;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 30% 30%, #50108055, transparent 30%),
+    radial-gradient(circle at 70% 70%, #8b22c744, transparent 35%);
+  animation: aura 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes aura {
+  from { transform: translate(-5%, -3%) scale(1); }
+  to { transform: translate(5%, 3%) scale(1.15); }
 }
 
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22px 7%;
-  border-bottom: 1px solid #351052;
+  padding: 20px 7%;
+  background: #0b0615dd;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #7130a966;
 }
 
 .logo {
-  color: #bd63ff;
-  font-size: 25px;
+  color: #c77aff;
+  font-size: 23px;
   font-weight: bold;
   letter-spacing: 2px;
+  text-shadow: 0 0 15px #a33bff;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
 }
 
 nav a {
   color: #ddd;
   text-decoration: none;
-  margin-left: 18px;
-  font-size: 13px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
 }
 
+nav a:hover { color: #c77aff; }
+
 .hero {
-  min-height: 75vh;
+  min-height: 78vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 35px 20px;
-  background: radial-gradient(
-    ellipse at center,
-    #321052 0%,
-    #13091f 40%,
-    #080510 75%
-  );
+  padding: 40px 20px;
+  position: relative;
+}
+
+.hero .tag {
+  color: #c77aff;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(42px, 9vw, 85px);
+  font-size: clamp(42px, 9vw, 90px);
   letter-spacing: 5px;
-  color: #c77aff;
-  text-shadow: 0 0 25px #9d35ff;
+  color: #d49aff;
+  text-shadow:
+    0 0 10px #a33bff,
+    0 0 35px #a33bff;
 }
 
 .hero p {
-  color: #c5b7d2;
-  margin: 20px 0;
-  letter-spacing: 2px;
+  color: #bdb0ca;
+  letter-spacing: 3px;
+  margin: 22px 0 35px;
+  font-size: 13px;
 }
 
 .btn {
-  padding: 13px 28px;
-  background: #a333ee;
+  padding: 15px 32px;
+  background: linear-gradient(120deg,#7624bb,#c05aff);
   color: white;
-  border: none;
-  border-radius: 7px;
-  font-weight: bold;
+  border-radius: 8px;
   text-decoration: none;
-  box-shadow: 0 0 20px #9d35ff;
+  font-weight: bold;
+  box-shadow: 0 0 25px #942bda88;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #b04bff;
 }
 
 section {
-  padding: 55px 7%;
+  padding: 75px 7%;
   text-align: center;
+  scroll-margin-top: 80px;
 }
 
 section h2 {
-  color: #c77aff;
-  margin-bottom: 25px;
+  color: #d09aff;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 22px;
 }
 
 .card {
-  background: #160d22;
-  border: 1px solid #542477;
-  border-radius: 12px;
-  padding: 30px 15px;
-  transition: 0.3s;
+  background: linear-gradient(145deg,#1b102a,#0e0917);
+  border: 1px solid #773ba0;
+  border-radius: 15px;
+  padding: 35px 18px;
+  transition: .35s;
+  box-shadow: 0 8px 30px #0005;
 }
 
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 20px #852acb;
+  transform: translateY(-7px);
+  border-color: #ce83ff;
+  box-shadow: 0 0 25px #9c35d866;
 }
 
 .card h3 {
-  color: #d59aff;
-  margin-bottom: 12px;
+  color: #d8a5ff;
+  margin-bottom: 14px;
 }
 
 .card p {
   color: #aaa;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
-  border-top: 1px solid #351052;
-  color: #8d8199;
-  font-size: 13px;
+  padding: 30px;
+  border-top: 1px solid #46245f;
+  color: #8e809b;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a { font-size: 10px; }
+
+  .hero h1 { letter-spacing: 2px; }
 }
 </style>
 </head>
@@ -134,17 +200,22 @@ footer {
 
 <header>
   <div class="logo">HΛRSH ARENA</div>
+
   <nav>
     <a href="#games">GAMES</a>
-    <a href="#achievements">ACHIEVEMENTS</a>
+    <a href="#profile">PROFILE</a>
+    <a href="#achievements">AWARDS</a>
     <a href="#highlights">HIGHLIGHTS</a>
   </nav>
 </header>
 
+<main>
+
 <div class="hero">
+  <div class="tag">WELCOME TO THE GAMING UNIVERSE</div>
   <h1>HARSH ARENA</h1>
   <p>PLAY. ACHIEVE. DOMINATE.</p>
-  <a href="#games" class="btn">ENTER THE ARENA</a>
+  <a href="#games" class="btn">ENTER THE ARENA →</a>
 </div>
 
 <section id="games">
@@ -158,6 +229,14 @@ footer {
       <h3>MORE GAMES</h3>
       <p>More adventures coming soon.</p>
     </div>
+  </div>
+</section>
+
+<section id="profile">
+  <h2>👤 GAMER PROFILE</h2>
+  <div class="card">
+    <h3>PLAYER IDENTITY</h3>
+    <p>Premium holographic profile coming in V2.2.</p>
   </div>
 </section>
 
@@ -179,9 +258,11 @@ footer {
   <h2>⚡ HIGHLIGHTS</h2>
   <div class="card">
     <h3>GAMEPLAY GALLERY</h3>
-    <p>Best moments will appear here.</p>
+    <p>Best moments coming soon.</p>
   </div>
 </section>
+
+</main>
 
 <footer>
   © 2026 HARSH ARENA | ALL RIGHTS RESERVED
