@@ -419,19 +419,60 @@ footer {
 </section>
 
 
+
 <section id="achievements">
-  <h2>🏆 ACHIEVEMENTS</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>MY TROPHIES</h3>
-      <p>Achievements coming soon.</p>
+  <h2>🏆 ACHIEVEMENT VAULT</h2>
+  <p class="slider-subtitle">
+    EVERY MILESTONE TELLS A STORY
+  </p>
+
+  <div class="achievement-wrapper">
+
+    <button class="slide-btn" id="prevBtn"
+      aria-label="Previous achievement">❮</button>
+
+    <div class="achievement-window">
+      <div class="achievement-track" id="achievementTrack">
+
+        <div class="achievement-card">
+          <div class="trophy">🏆</div>
+          <h3>VICTORY MASTER</h3>
+          <p>Every win begins with determination.</p>
+          <span>LOCKED PROFILE</span>
+        </div>
+
+        <div class="achievement-card">
+          <div class="trophy">⚡</div>
+          <h3>RUSH LEGEND</h3>
+          <p>Built for speed and precision.</p>
+          <span>LOCKED PROFILE</span>
+        </div>
+
+        <div class="achievement-card">
+          <div class="trophy">💎</div>
+          <h3>ELITE PLAYER</h3>
+          <p>A journey of skill and dedication.</p>
+          <span>LOCKED PROFILE</span>
+        </div>
+
+        <div class="achievement-card">
+          <div class="trophy">👑</div>
+          <h3>ARENA ICON</h3>
+          <p>Creating a legacy in the arena.</p>
+          <span>LOCKED PROFILE</span>
+        </div>
+
+      </div>
     </div>
-    <div class="card">
-      <h3>MY MILESTONES</h3>
-      <p>Every victory has a story.</p>
-    </div>
+
+    <button class="slide-btn" id="nextBtn"
+      aria-label="Next achievement">❯</button>
+
   </div>
+
+  <div class="slider-dots" id="sliderDots"></div>
 </section>
+
 
 <section id="highlights">
   <h2>⚡ HIGHLIGHTS</h2>
@@ -471,6 +512,242 @@ if (card) {
     card.style.transform =
       "perspective(1000px) rotateX(0deg) rotateY(0deg)";
   });
+}
+  
+.slider-subtitle {
+  color: #a98ab9;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: -18px;
+  margin-bottom: 35px;
+}
+
+.achievement-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.achievement-window {
+  width: 100%;
+  overflow: hidden;
+  padding: 15px 0;
+}
+
+.achievement-track {
+  display: flex;
+  gap: 18px;
+  transition: transform .8s cubic-bezier(.22,.61,.36,1);
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.achievement-track:active {
+  cursor: grabbing;
+}
+
+.achievement-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-height: 240px;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg,#281039,#10091c);
+  border: 1px solid #823bb1;
+  border-radius: 17px;
+  box-shadow: 0 0 20px #8425b933;
+  transition: .3s;
+}
+
+.achievement-card:hover {
+  border-color: #d69aff;
+  box-shadow: 0 0 25px #a73be977;
+  transform: translateY(-5px);
+}
+
+.trophy {
+  font-size: 43px;
+  margin-bottom: 17px;
+  filter: drop-shadow(0 0 10px #b85aff);
+}
+
+.achievement-card h3 {
+  color: #d9a4ff;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.achievement-card p {
+  color: #b9a9c4;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.achievement-card span {
+  color: #a978c5;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+.slide-btn {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #a44bdd;
+  border-radius: 50%;
+  background: #21102e;
+  color: #e2b5ff;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.slide-btn:hover {
+  background: #7624bb;
+  box-shadow: 0 0 15px #b34aff;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: #60416e;
+  cursor: pointer;
+}
+
+.slider-dot.active {
+  background: #c77aff;
+  box-shadow: 0 0 10px #c77aff;
+}
+
+@media(max-width:650px) {
+  .achievement-card {
+    flex-basis: 100%;
+  }
+
+  .achievement-wrapper {
+    gap: 7px;
+  }
+
+  .slide-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media(min-width:651px) and (max-width:850px) {
+  .achievement-card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+</script>
+
+<script>
+const track = document.getElementById("achievementTrack");
+const prev = document.getElementById("prevBtn");
+const next = document.getElementById("nextBtn");
+const dotsBox = document.getElementById("sliderDots");
+
+if (track && prev && next && dotsBox) {
+  const cards = [...track.children];
+  let current = 0;
+  let timer;
+
+  function visibleCards() {
+    if (window.innerWidth <= 650) return 1;
+    if (window.innerWidth <= 850) return 2;
+    return 3;
+  }
+
+  function maxIndex() {
+    return Math.max(0, cards.length - visibleCards());
+  }
+
+  function updateSlider() {
+    current = Math.min(current, maxIndex());
+
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+    track.style.transform =
+      `translateX(-${current * (cardWidth + gap)}px)`;
+
+    dotsBox.innerHTML = "";
+
+    for (let i = 0; i <= maxIndex(); i++) {
+      const dot = document.createElement("button");
+      dot.className = "slider-dot" +
+        (i === current ? " active" : "");
+
+      dot.setAttribute("aria-label", "Slide " + (i + 1));
+
+      dot.addEventListener("click", () => {
+        current = i;
+        updateSlider();
+        restart();
+      });
+
+      dotsBox.appendChild(dot);
+    }
+  }
+
+  function move(direction) {
+    current += direction;
+
+    if (current > maxIndex()) current = 0;
+    if (current < 0) current = maxIndex();
+
+    updateSlider();
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => move(1), 6000);
+  }
+
+  prev.addEventListener("click", () => {
+    move(-1);
+    restart();
+  });
+
+  next.addEventListener("click", () => {
+    move(1);
+    restart();
+  });
+
+  let startX = 0;
+
+  track.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+  }, {passive: true});
+
+  track.addEventListener("touchend", e => {
+    const difference = e.changedTouches[0].clientX - startX;
+
+    if (Math.abs(difference) > 45) {
+      move(difference < 0 ? 1 : -1);
+      restart();
+    }
+  }, {passive: true});
+
+  window.addEventListener("resize", updateSlider);
+
+  updateSlider();
+  restart();
 }
 </script>
 
