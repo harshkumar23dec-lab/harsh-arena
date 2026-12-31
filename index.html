@@ -360,6 +360,90 @@ footer {
   display: flex;
   flex-wrap: nowrap;
 }
+  
+.gallery-subtitle {
+  color: #a98ab9;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: -15px 0 35px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.highlight-card {
+  overflow: hidden;
+  padding: 14px;
+  background: linear-gradient(145deg, #251033, #10091c);
+  border: 1px solid #71339a;
+  border-radius: 17px;
+  text-align: left;
+  transition: .35s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-8px);
+  border-color: #d69aff;
+  box-shadow: 0 0 25px #a73be966;
+}
+
+.gallery-visual {
+  height: 155px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-visual span {
+  font-size: 48px;
+  filter: drop-shadow(0 0 12px #d69aff);
+}
+
+.gallery-visual small {
+  color: #fff;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.visual-one {
+  background: radial-gradient(circle, #65268b, #160b24);
+}
+
+.visual-two {
+  background: radial-gradient(circle, #8b287c, #160b24);
+}
+
+.visual-three {
+  background: radial-gradient(circle, #49318e, #10091c);
+}
+
+.highlight-card h3 {
+  color: #d9a4ff;
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+
+.highlight-card p {
+  color: #b9a9c4;
+  font-size: 11px;
+}
+
+@media(max-width:650px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 
@@ -492,13 +576,43 @@ footer {
 </section>
 
 
+
 <section id="highlights">
-  <h2>⚡ HIGHLIGHTS</h2>
-  <div class="card">
-    <h3>GAMEPLAY GALLERY</h3>
-    <p>Best moments coming soon.</p>
+  <h2>⚡ GAMING HIGHLIGHTS</h2>
+  <p class="gallery-subtitle">LEGENDARY MOMENTS • EPIC GAMEPLAY</p>
+
+  <div class="gallery-grid">
+
+    <div class="highlight-card">
+      <div class="gallery-visual visual-one">
+        <span>🎯</span>
+        <small>HEADSHOT</small>
+      </div>
+      <h3>ONE TAP MOMENTS</h3>
+      <p>Precision meets perfection.</p>
+    </div>
+
+    <div class="highlight-card">
+      <div class="gallery-visual visual-two">
+        <span>⚔️</span>
+        <small>RUSH MODE</small>
+      </div>
+      <h3>RUSH GAMEPLAY</h3>
+      <p>Fast moves. Fearless plays.</p>
+    </div>
+
+    <div class="highlight-card">
+      <div class="gallery-visual visual-three">
+        <span>🏆</span>
+        <small>BOOYAH</small>
+      </div>
+      <h3>EPIC VICTORIES</h3>
+      <p>Every victory has a story.</p>
+    </div>
+
   </div>
 </section>
+
 
 </main>
 
