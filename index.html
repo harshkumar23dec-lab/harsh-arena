@@ -534,6 +534,59 @@ footer {
   }
 }
 
+.profile-subtitle {
+  color: #a98ab9;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: -15px;
+  margin-bottom: 30px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.profile-stats div {
+  background: #1b1028;
+  border: 1px solid #74349b;
+  border-radius: 10px;
+  padding: 14px 5px;
+  text-align: center;
+}
+
+.profile-stats small {
+  display: block;
+  color: #b99acb;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.profile-stats strong {
+  color: #e2b5ff;
+  font-size: 16px;
+}
+
+.elite-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: 1px solid #b45aff;
+  border-radius: 20px;
+  color: #e0b5ff;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:600px) {
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
   
 </style>
 </head>
@@ -575,23 +628,45 @@ footer {
 </section>
 
 
+
 <section id="profile">
-  <h2>👤 GAMER IDENTITY</h2>
+  <h2>👑 ELITE PLAYER IDENTITY</h2>
+  <p class="profile-subtitle">OFFICIAL HARSH ARENA PLAYER CARD</p>
 
   <div class="holo-card" id="holoCard">
+
     <div class="holo-top">
       <span>HΛRSH ARENA</span>
-      <span class="status">
-        <i></i> PLAYER ONLINE
-      </span>
+      <span class="status"><i></i> PLAYER ONLINE</span>
     </div>
 
     <div class="holo-middle">
       <div class="holo-logo">H</div>
+
       <div class="player-info">
-        <small>GAMER IDENTITY</small>
+        <small>PLAYER IDENTITY</small>
         <h3>HARSH</h3>
-        <p>PRO GAMER • ARENA MEMBER</p>
+        <p>ELITE GAMER • FREE FIRE</p>
+        <span class="elite-tag">✦ ELITE PLAYER</span>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div>
+        <small>PLAYER LEVEL</small>
+        <strong>57</strong>
+      </div>
+      <div>
+        <small>BR RANK</small>
+        <strong>HEROIC</strong>
+      </div>
+      <div>
+        <small>RUSHER BADGE</small>
+        <strong>9</strong>
+      </div>
+      <div>
+        <small>LIKES</small>
+        <strong>2,608</strong>
       </div>
     </div>
 
@@ -601,15 +676,16 @@ footer {
         <strong>ACTIVE</strong>
       </div>
       <div>
-        <small>GAMING WORLD</small>
-        <strong>FREE FIRE</strong>
+        <small>UID</small>
+        <strong>HIDDEN 🔒</strong>
       </div>
       <div class="card-symbol">✦</div>
     </div>
 
-    <div class="card-number">H • A • 2026</div>
+    <div class="card-number">H • A • ELITE • 2026</div>
   </div>
 </section>
+
 
 
 
