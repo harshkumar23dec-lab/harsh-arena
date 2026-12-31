@@ -444,6 +444,97 @@ footer {
   }
 }
 
+.dashboard-subtitle {
+  color: #a98ab9;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: -15px 0 35px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #291039, #10091c);
+  border: 1px solid #813eb0;
+  border-radius: 17px;
+  padding: 25px 12px;
+  transition: .3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 22px #a73be966;
+  border-color: #d69aff;
+}
+
+.stat-card span {
+  font-size: 30px;
+}
+
+.stat-card h3 {
+  color: #b99acb;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin: 13px 0;
+}
+
+.stat-card strong {
+  color: #e0b5ff;
+  font-size: 20px;
+}
+
+.xp-panel {
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding: 22px;
+  background: #180d24;
+  border: 1px solid #71339a;
+  border-radius: 15px;
+  text-align: left;
+}
+
+.xp-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #d9a4ff;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.xp-track {
+  height: 10px;
+  background: #382344;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(90deg, #7925b9, #d78aff);
+  border-radius: 20px;
+  box-shadow: 0 0 12px #b34aff;
+}
+
+.xp-panel p {
+  color: #a98ab9;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+@media(max-width:650px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  
 </style>
 </head>
 
@@ -610,6 +701,45 @@ footer {
       <p>Every victory has a story.</p>
     </div>
 
+  </div>
+</section>
+
+  
+<section id="dashboard">
+  <h2>📊 PLAYER DASHBOARD</h2>
+  <p class="dashboard-subtitle">YOUR GAMING JOURNEY AT A GLANCE</p>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>🎮</span>
+      <h3>PLAYER LEVEL</h3>
+      <strong>LVL 42</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>⚡</span>
+      <h3>EXPERIENCE</h3>
+      <strong>7,500 XP</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>🏆</span>
+      <h3>PLAYER RANK</h3>
+      <strong>ELITE</strong>
+    </div>
+
+  </div>
+
+  <div class="xp-panel">
+    <div class="xp-heading">
+      <span>XP PROGRESS</span>
+      <span>75%</span>
+    </div>
+    <div class="xp-track">
+      <div class="xp-fill"></div>
+    </div>
+    <p>Next level approaching...</p>
   </div>
 </section>
 
