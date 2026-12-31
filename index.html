@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARSH ARENA | Gaming Universe</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080510;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #351052;
+}
+
+.logo {
+  color: #bd63ff;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 35px 20px;
+  background: radial-gradient(
+    ellipse at center,
+    #321052 0%,
+    #13091f 40%,
+    #080510 75%
+  );
+}
+
+.hero h1 {
+  font-size: clamp(42px, 9vw, 85px);
+  letter-spacing: 5px;
+  color: #c77aff;
+  text-shadow: 0 0 25px #9d35ff;
+}
+
+.hero p {
+  color: #c5b7d2;
+  margin: 20px 0;
+  letter-spacing: 2px;
+}
+
+.btn {
+  padding: 13px 28px;
+  background: #a333ee;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 0 20px #9d35ff;
+}
+
+section {
+  padding: 55px 7%;
+  text-align: center;
+}
+
+section h2 {
+  color: #c77aff;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #160d22;
+  border: 1px solid #542477;
+  border-radius: 12px;
+  padding: 30px 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px #852acb;
+}
+
+.card h3 {
+  color: #d59aff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #351052;
+  color: #8d8199;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HΛRSH ARENA</div>
+  <nav>
+    <a href="#games">GAMES</a>
+    <a href="#achievements">ACHIEVEMENTS</a>
+    <a href="#highlights">HIGHLIGHTS</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>HARSH ARENA</h1>
+  <p>PLAY. ACHIEVE. DOMINATE.</p>
+  <a href="#games" class="btn">ENTER THE ARENA</a>
+</div>
+
+<section id="games">
+  <h2>🎮 MY GAMES</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>FREE FIRE</h3>
+      <p>My gaming journey.</p>
+    </div>
+    <div class="card">
+      <h3>MORE GAMES</h3>
+      <p>More adventures coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2>🏆 ACHIEVEMENTS</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>MY TROPHIES</h3>
+      <p>Achievements coming soon.</p>
+    </div>
+    <div class="card">
+      <h3>MY MILESTONES</h3>
+      <p>Every victory has a story.</p>
+    </div>
+  </div>
+</section>
+
+<section id="highlights">
+  <h2>⚡ HIGHLIGHTS</h2>
+  <div class="card">
+    <h3>GAMEPLAY GALLERY</h3>
+    <p>Best moments will appear here.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 HARSH ARENA | ALL RIGHTS RESERVED
+</footer>
+
+</body>
+</html>
