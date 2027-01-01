@@ -1386,6 +1386,33 @@ const head = new THREE.Mesh(
 );
 head.position.y = 1.05;
 character.add(head);
+    // White futuristic spiky hair
+const hairMat = new THREE.MeshStandardMaterial({
+  color: 0xffffff,
+  metalness: 0.35,
+  roughness: 0.4,
+  emissive: 0x333344
+});
+
+for (let i = 0; i < 9; i++) {
+  const spike = new THREE.Mesh(
+    new THREE.ConeGeometry(0.11, 0.48, 6),
+    hairMat
+  );
+
+  const angle = (i / 9) * Math.PI * 2;
+
+  spike.position.set(
+    Math.cos(angle) * 0.16,
+    1.32 + Math.sin(angle) * 0.04,
+    Math.sin(angle) * 0.13
+  );
+
+  spike.rotation.z = Math.cos(angle) * -0.45;
+  spike.rotation.x = Math.sin(angle) * 0.45;
+
+  character.add(spike);
+}
 
 // Mask
 const mask = new THREE.Mesh(
