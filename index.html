@@ -640,9 +640,29 @@ footer {
     box-sizing: border-box;
   }
 }
+#arena3d {
+  width: 100%;
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  touch-action: none;
+}
 
+#arena3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
   
 </style>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+  </script>
 </head>
 
 <body>
@@ -1305,6 +1325,64 @@ if (hologram && stage) {
   animateHologram();
 }
 </script>
+<div id="arena3d"></div>
+  <script type="module">
+import * as THREE from "three";
 
+const container = document.getElementById("arena3d");
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x080510);
+
+const camera = new THREE.PerspectiveCamera(
+  60,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  100
+);
+
+camera.position.z = 4;
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
+});
+
+renderer.setSize(
+  container.clientWidth,
+  container.clientHeight
+);
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+container.appendChild(renderer.domElement);
+
+const geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+
+const material = new THREE.MeshStandardMaterial({
+  color: 0x9b35ff,
+  metalness: 0.7,
+  roughness: 0.25
+});
+
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const light = new THREE.PointLight(0xb45aff, 30);
+light.position.set(2, 3, 4);
+scene.add(light);
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  cube.rotation.x += 0.008;
+  cube.rotation.y += 0.012;
+
+  renderer.render(scene, camera);
+}
+
+animate();
+  </script>
 </body>
 </html>
