@@ -1379,7 +1379,22 @@ const body = new THREE.Mesh(
 body.position.y = 0.25;
 character.add(body);
 
-// Head
+// // Glowing chest energy core
+const coreMat = new THREE.MeshStandardMaterial({
+  color: 0xd9aaff,
+  emissive: 0x9b35ff,
+  emissiveIntensity: 2.5,
+  metalness: 0.6,
+  roughness: 0.15
+});
+
+const chestCore = new THREE.Mesh(
+  new THREE.OctahedronGeometry(0.16, 1),
+  coreMat
+);
+
+chestCore.position.set(0, 0.35, 0.37);
+character.add(chestCore);Head
 const head = new THREE.Mesh(
   new THREE.SphereGeometry(0.28, 24, 24),
   white
