@@ -1422,7 +1422,24 @@ const mask = new THREE.Mesh(
 mask.position.set(0, 1.02, 0.2);
 character.add(mask);
 
-// Arms
+// Futuristic shoulder armor
+const armorMat = new THREE.MeshStandardMaterial({
+  color: 0x812cff,
+  metalness: 0.85,
+  roughness: 0.2,
+  emissive: 0x3d007a
+});
+
+for (const side of [-1, 1]) {
+  const armor = new THREE.Mesh(
+    new THREE.SphereGeometry(0.23, 16, 12),
+    armorMat
+  );
+
+  armor.scale.set(1.35, 0.75, 1);
+  armor.position.set(side * 0.43, 0.65, 0);
+  character.add(armor);
+}// Arms
 for (const side of [-1, 1]) {
   const arm = new THREE.Mesh(
     new THREE.CylinderGeometry(0.09, 0.12, 0.85, 12),
