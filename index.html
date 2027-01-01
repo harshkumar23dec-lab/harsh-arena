@@ -1356,16 +1356,67 @@ renderer.setSize(
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 container.appendChild(renderer.domElement);
 
-const geometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+const character = new THREE.Group();
 
-const material = new THREE.MeshStandardMaterial({
-  color: 0x9b35ff,
-  metalness: 0.7,
-  roughness: 0.25
+const white = new THREE.MeshStandardMaterial({
+  color: 0xe8e8ff,
+  metalness: 0.6,
+  roughness: 0.3
 });
 
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
+const purple = new THREE.MeshStandardMaterial({
+  color: 0x812cff,
+  metalness: 0.8,
+  roughness: 0.2,
+  emissive: 0x310066
+});
+
+// Body
+const body = new THREE.Mesh(
+  new THREE.CapsuleGeometry(0.38, 0.65, 6, 12),
+  white
+);
+body.position.y = 0.25;
+character.add(body);
+
+// Head
+const head = new THREE.Mesh(
+  new THREE.SphereGeometry(0.28, 24, 24),
+  white
+);
+head.position.y = 1.05;
+character.add(head);
+
+// Mask
+const mask = new THREE.Mesh(
+  new THREE.BoxGeometry(0.38, 0.16, 0.3),
+  purple
+);
+mask.position.set(0, 1.02, 0.2);
+character.add(mask);
+
+// Arms
+for (const side of [-1, 1]) {
+  const arm = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.09, 0.12, 0.85, 12),
+    white
+  );
+  arm.position.set(side * 0.48, 0.25, 0);
+  arm.rotation.z = side * -0.18;
+  character.add(arm);
+}
+
+// Legs
+for (const side of [-1, 1]) {
+  const leg = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.14, 0.85, 12),
+    purple
+  );
+  leg.position.set(side * 0.2, -0.55, 0);
+  character.add(leg);
+}
+
+scene.add(character);
 
 scene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
@@ -1376,8 +1427,7 @@ scene.add(light);
 function animate() {
   requestAnimationFrame(animate);
 
-  cube.rotation.x += 0.008;
-  cube.rotation.y += 0.012;
+  character.rotation.y += 0.008;
 
   renderer.render(scene, camera);
 }
