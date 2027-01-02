@@ -168,6 +168,34 @@ footer {
   position: relative; overflow: hidden; background: transparent; touch-action: none;
 }
 #arena3d canvas { display: block; width: 100%; height: 100%; }
+.assembly-scroll {
+  position: relative;
+  height: 190vh;
+  margin-top: 8px;
+}
+.assembly-sticky {
+  position: sticky;
+  top: 8vh;
+  min-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.assembly-sticky .character-heading { margin-top: 0; }
+.assembly-hint {
+  margin-top: 8px;
+  color: #c58aff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+#arena3d { height: min(62vh, 560px); min-height: 390px; }
+@media (max-width: 600px) {
+  .assembly-scroll { height: 175vh; }
+  .assembly-sticky { top: 7vh; min-height: 82vh; }
+  #arena3d { height: 52vh; min-height: 350px; }
+}
 
 /* ACHIEVEMENT SLIDER */
 .slider-subtitle { margin-top: -18px; margin-bottom: 35px; }
@@ -348,9 +376,14 @@ footer {
     <div class="card-number">H • A • ELITE • 2026</div>
   </div>
 
-  <h3 class="character-heading">✦ 3D HOLOGRAPHIC WARRIOR ✦</h3>
-  <p class="character-note">DRAG TO ROTATE • AUTO ROTATION ENABLED</p>
-  <div id="arena3d" aria-label="Interactive 3D HARSH ARENA character"></div>
+  <div class="assembly-scroll" id="assemblyScroll">
+    <div class="assembly-sticky">
+      <h3 class="character-heading">✦ PARTICLE ASSEMBLY ✦</h3>
+      <p class="character-note">SCROLL TO BUILD THE WARRIOR • DRAG TO ROTATE</p>
+      <div id="arena3d" aria-label="Interactive 3D HARSH ARENA warrior assembling from particles"></div>
+      <p class="assembly-hint">KEEP SCROLLING — THE WARRIOR WILL FORM 💜</p>
+    </div>
+  </div>
 </section>
 
 <section id="achievements">
@@ -646,6 +679,77 @@ if (container) {
     character.scale.set(1.05, 1.05, 1.05);
     character.position.y = -0.05;
     scene.add(character);
+        const particlePositions = new Float32Array(particleCount * 3);
+    const particleTargets = new Float32Array(particleCount * 3);
+    const particleStarts = new Float32Array(particleCount * 3);
+    const surfaceMeshes = [];
+    character.traverse((object) => {
+      if (object.isMesh && object.geometry && object.geometry.attributes.position) {
+        surfaceMeshes.push(object);
+        if (object.material) {
+          const mats = Array.isArray(object.material) ? object.material : [object.material];
+          mats.forEach((mat) => {
+            mat.transparent = true;
+            mat.opacity = 0;
+          });
+        }
+      }
+    });
+
+    for (let i = 0; i < particleCount; i++) {
+      const mesh = surfaceMeshes[Math.floor(Math.random() * surfaceMeshes.length)];
+      const vertices = mesh.geometry.attributes.position;
+      const vertexIndex = Math.floor(Math.random() * vertices.count);
+      const target = new THREE.Vector3()
+        .fromBufferAttribute(vertices, vertexIndex)
+        .applyMatrix4(mesh.matrix);
+      const k = i * 3;
+      particleTargets[k] = target.x;
+      particleTargets[k + 1] = target.y;
+      particleTargets[k + 2] = target.z;
+
+      const angle = Math.random() * Math.PI * 2;
+      const vertical = (Math.random() * 2) - 1;
+      const radius = 2.3 + Math.random() * 2.1;
+      const horizontal = Math.sqrt(1 - vertical * vertical);
+      particleStarts[k] = Math.cos(angle) * horizontal * radius;
+      particleStarts[k + 1] = vertical * radius;
+      particleStarts[k + 2] = Math.sin(angle) * horizontal * radius;
+      particlePositions[k] = particleStarts[k];
+      particlePositions[k + 1] = particleStarts[k + 1];
+      particlePositions[k + 2] = particleStarts[k + 2];
+    }
+
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(particlePositions, 3).setUsage(THREE.DynamicDrawUsage)
+    );
+    const particleMaterial = new THREE.PointsMaterial({
+      color: 0xc77aff,
+      size: 0.026,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      sizeAttenuation: true
+    });
+    const particleCloud = new THREE.Points(particleGeometry, particleMaterial);
+    character.add(particleCloud);
+
+    // SCROLL PROGRESS: 0 = SCATTERED, 1 = FULLY ASSEMBLED
+    const assemblySection = document.getElementById("assemblyScroll");
+    let targetAssembly = 0;
+    let assemblyProgress = 0;
+    function readAssemblyScroll() {
+      if (!assemblySection) return;
+      const start = assemblySection.offsetTop;
+      const distance = Math.max(1, assemblySection.offsetHeight - window.innerHeight);
+      targetAssembly = THREE.MathUtils.clamp((window.scrollY - start) / distance, 0, 1);
+    }
+    window.addEventListener("scroll", readAssemblyScroll, { passive: true });
+    window.addEventListener("resize", readAssemblyScroll);
+    readAssemblyScroll();
 
     scene.add(new THREE.AmbientLight(0xffffff, 1.8));
     const purpleLight = new THREE.PointLight(0x9b35ff, 45, 10);
@@ -654,9 +758,7 @@ if (container) {
     const whiteLight = new THREE.PointLight(0xffffff, 25, 10);
     whiteLight.position.set(-3, 2, 2);
     scene.add(whiteLight);
-
-    // DRAG ROTATION
-    let dragging = false;
+let dragging = false;
     let previousX = 0;
     renderer.domElement.addEventListener("pointerdown", (event) => {
       dragging = true;
@@ -688,7 +790,35 @@ if (container) {
     function animate() {
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      if (!dragging) character.rotation.y += 0.004;
+      assemblyProgress += (targetAssembly - assemblyProgress) * 0.075;
+      const reveal = THREE.MathUtils.smoothstep(assemblyProgress, 0.78, 0.99);
+      const particleFade = 1 - THREE.MathUtils.smoothstep(assemblyProgress, 0.72, 0.98);
+
+      const positionAttribute = particleGeometry.attributes.position;
+      for (let i = 0; i < particleCount; i++) {
+        const k = i * 3;
+        positionAttribute.array[k] =
+          particleStarts[k] + (particleTargets[k] - particleStarts[k]) * assemblyProgress;
+        positionAttribute.array[k + 1] =
+          particleStarts[k + 1] + (particleTargets[k + 1] - particleStarts[k + 1]) * assemblyProgress;
+        positionAttribute.array[k + 2] =
+          particleStarts[k + 2] + (particleTargets[k + 2] - particleStarts[k + 2]) * assemblyProgress;
+      }
+      positionAttribute.needsUpdate = true;
+      particleMaterial.opacity = Math.max(0, particleFade);
+      particleMaterial.size = 0.026 + (1 - assemblyProgress) * 0.008;
+
+      const materialSet = new Set();
+      character.traverse((object) => {
+        if (object.isMesh && object !== particleCloud && object.material) {
+          const mats = Array.isArray(object.material) ? object.material : [object.material];
+          mats.forEach((mat) => materialSet.add(mat));
+        }
+      });
+      materialSet.forEach((mat) => { mat.opacity = reveal; });
+      character.scale.setScalar(1.05 * (0.82 + reveal * 0.18));
+
+      if (!dragging) character.rotation.y += assemblyProgress > 0.97 ? 0.004 : 0.0015;
       core.rotation.y += 0.025;
       core.position.y = 0.48 + Math.sin(t * 2) * 0.025;
       coreHalo.position.y = core.position.y;
