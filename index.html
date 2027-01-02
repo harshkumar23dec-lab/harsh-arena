@@ -679,6 +679,8 @@ if (container) {
     character.scale.set(1.05, 1.05, 1.05);
     character.position.y = -0.05;
     scene.add(character);
+    const particleCount = 4500;
+character.updateMatrixWorld(true);
         const particlePositions = new Float32Array(particleCount * 3);
     const particleTargets = new Float32Array(particleCount * 3);
     const particleStarts = new Float32Array(particleCount * 3);
