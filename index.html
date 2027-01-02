@@ -774,7 +774,7 @@ if (container) {
       const vertexIndex = Math.floor(Math.random() * vertices.count);
       const target = new THREE.Vector3()
         .fromBufferAttribute(vertices, vertexIndex)
-        .applyMatrix4(mesh.matrix);
+        .applyMatrix4(mesh.matrixWorld)
 
       const k = i * 3;
       particleTargets[k] = target.x;
@@ -818,7 +818,7 @@ if (container) {
       sizeAttenuation: true
     });
     const particleCloud = new THREE.Points(particleGeometry, particleMaterial);
-    character.add(particleCloud);
+    scene.add(particleCloud);
 
     // Scroll timeline: 0 = cosmic cloud, 0.5 = assembled warrior, 1 = dissolved cloud.
     const assemblySection = document.getElementById("assemblyScroll");
@@ -884,7 +884,7 @@ if (container) {
     function animate() {
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      assemblyProgress += (targetAssembly - assemblyProgress) * 0.075;
+      assemblyProgress = targetAssembly;
 
       // Smoothly build to the midpoint, then smoothly dissolve again.
       const assemblyAmount = assemblyProgress <= 0.5
